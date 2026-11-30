@@ -50,8 +50,8 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [amount] (required) - The dollar amount to convert (0 to 1,000,000,000,000) [min: 0, max: 1000000000000]
-/// * [from] (required) - Starting year (YYYY format, data available from 1947) [minLength: 4, maxLength: 4, format: year]
-/// * [to] - Ending year (YYYY format). Omit for current. [minLength: 4, maxLength: 4, format: year]
+/// * [from] (required) - Starting period: a year (YYYY, priced at January of that year) or a month (YYYY-MM). Data available from 1913-01 [minLength: 4, maxLength: 7]
+/// * [to] - Ending period: a year (YYYY, priced at January) or a month (YYYY-MM). Omit for the latest published month [minLength: 4, maxLength: 7]
 class PurchasingpowerClient {
   final String apiKey;
   final String baseUrl;
@@ -60,8 +60,8 @@ class PurchasingpowerClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'amount': ValidationRule(type: 'number', required: true, min: 0, max: 1000000000000),
-    'from': ValidationRule(type: 'string', required: true, minLength: 4, maxLength: 4, format: 'year'),
-    'to': ValidationRule(type: 'string', required: false, minLength: 4, maxLength: 4, format: 'year'),
+    'from': ValidationRule(type: 'string', required: true, minLength: 4, maxLength: 7),
+    'to': ValidationRule(type: 'string', required: false, minLength: 4, maxLength: 7),
   };
 
   PurchasingpowerClient(this.apiKey, {
