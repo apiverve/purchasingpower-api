@@ -35,14 +35,18 @@ paths:
           schema:
             type: string
           required: true
-          description: Starting year (YYYY format, data available from 1947)
+          description: >-
+            Starting period: a year (YYYY, priced at January of that year) or a
+            month (YYYY-MM). Data available from 1913-01
           example: '1990'
         - name: to
           in: query
           schema:
             type: string
           required: false
-          description: Ending year (YYYY format). Omit for current.
+          description: >-
+            Ending period: a year (YYYY, priced at January) or a month
+            (YYYY-MM). Omit for the latest published month
           example: '2024'
       responses:
         '200':
