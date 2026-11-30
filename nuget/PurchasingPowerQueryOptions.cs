@@ -17,13 +17,13 @@ namespace APIVerve.API.PurchasingPower
         public double Amount { get; set; }
 
         /// <summary>
-        /// Starting year (YYYY format, data available from 1947)
+        /// Starting period: a year (YYYY, priced at January of that year) or a month (YYYY-MM). Data available from 1913-01
         /// </summary>
         [JsonProperty("from")]
         public string From { get; set; }
 
         /// <summary>
-        /// Ending year (YYYY format). Omit for current.
+        /// Ending period: a year (YYYY, priced at January) or a month (YYYY-MM). Omit for the latest published month
         /// </summary>
         [JsonProperty("to")]
         public string To { get; set; }

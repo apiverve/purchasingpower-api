@@ -68,8 +68,8 @@ namespace APIVerve.API.PurchasingPower
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
             { "amount", new ValidationRule { Type = "number", Required = true, Min = 0, Max = 1000000000000 } },
-            { "from", new ValidationRule { Type = "string", Required = true, MinLength = 4, MaxLength = 4, Format = "year" } },
-            { "to", new ValidationRule { Type = "string", Required = false, MinLength = 4, MaxLength = 4, Format = "year" } }
+            { "from", new ValidationRule { Type = "string", Required = true, MinLength = 4, MaxLength = 7 } },
+            { "to", new ValidationRule { Type = "string", Required = false, MinLength = 4, MaxLength = 7 } }
         };
 
         /// <summary>Format validation patterns</summary>
